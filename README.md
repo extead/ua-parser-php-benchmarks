@@ -9,38 +9,38 @@
 
 Weekly sample **2026-12-06 to 2026-12-13** · PHP 8.5.13 (aarch64) · PCRE JIT 1 · CLI OPcache 1
 
-ua-parser-php `0f56099`  donatj `v1.12.0`  uap-php `v3.10.0`  Matomo `6.5.2`
+ua-parser-php `a996005`  donatj `v1.12.0`  uap-php `v3.10.0`  Matomo `6.5.2`  WhichBrowser `v2.3.1`  Foroco `v2.8`  Wolfcast `2.9.9`
 
 Median ms per UA across seven warmed batches. **Lower is faster.** [Raw batch times and snapshot hash](results.json)
 
 ### Browser and major version
 
-| Workload | ua-parser-php | donatj | uap-php | Matomo |
-|---|---:|---:|---:|---:|
-| Desktop | **0.000510** | 0.004166 | 0.030346 | 0.229953 |
-| Mobile | **0.000608** | 0.005006 | 0.032829 | 0.330607 |
-| Tablet | **0.000545** | 0.004592 | 0.030507 | 0.288162 |
-| Bot | **0.001030** | 0.001415 | 0.026025 | 0.138445 |
-| Latest | **0.000906** | 0.004439 | 0.030156 | 0.289219 |
-| Mixed | **0.002026** | 0.005139 | 0.030500 | 0.317970 |
+| Workload | ua-parser-php | donatj | uap-php | Matomo | WhichBrowser | Foroco | Wolfcast |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Desktop | **0.000497** | 0.004029 | 0.028943 | 0.214628 | 0.107492 | 0.006458 | 0.016163 |
+| Mobile | **0.000576** | 0.004876 | 0.032447 | 0.308823 | 0.095026 | 0.007804 | 0.018431 |
+| Tablet | **0.000550** | 0.004381 | 0.030155 | 0.272016 | 0.100581 | 0.007822 | 0.017044 |
+| Bot | **0.000972** | 0.001401 | 0.025007 | 0.127955 | 0.070763 | 0.013752 | 0.023182 |
+| Latest | **0.000916** | 0.004400 | 0.030403 | 0.270736 | 0.100848 | 0.005727 | 0.017332 |
+| Mixed | **0.001973** | 0.005196 | 0.030107 | 0.306176 | 0.123672 | 0.011212 | 0.017494 |
 
 ### Browser, major version, OS and model
 
-| Workload | ua-parser-php | uap-php | Matomo |
-|---|---:|---:|---:|
-| Desktop | **0.003032** | 0.103308 | 0.575067 |
-| Mobile | **0.003531** | 0.098998 | 1.389975 |
-| Tablet | **0.004714** | 0.096676 | 0.818174 |
-| Bot | **0.004013** | 0.092015 | 0.184855 |
-| Latest | **0.004348** | 0.101671 | 2.122168 |
-| Mixed | **0.008585** | 0.101252 | 2.226087 |
+| Workload | ua-parser-php | uap-php | Matomo | WhichBrowser |
+|---|---:|---:|---:|---:|
+| Desktop | **0.002997** | 0.100623 | 0.548509 | 0.101711 |
+| Mobile | **0.003486** | 0.092540 | 1.256453 | 0.094341 |
+| Tablet | **0.004433** | 0.090257 | 0.744636 | 0.097339 |
+| Bot | **0.003929** | 0.087043 | 0.159880 | 0.069620 |
+| Latest | **0.004187** | 0.093500 | 1.929915 | 0.097729 |
+| Mixed | **0.008583** | 0.095244 | 2.056945 | 0.122815 |
 
 ### Agreement with weekly browser labels
 
-| Task | ua-parser-php | donatj | uap-php | Matomo |
-|---|---:|---:|---:|---:|
-| Browser | 49/51 | 47/51 | 50/51 | 51/51 |
-| Full | 49/51 | — | 50/51 | 51/51 |
+| Task | ua-parser-php | donatj | uap-php | Matomo | WhichBrowser | Foroco | Wolfcast |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Browser | 49/51 | 47/51 | 50/51 | 51/51 | 46/51 | 46/51 | 44/51 |
+| Full | 49/51 | — | 50/51 | 51/51 | 46/51 | — | — |
 <!-- results:end -->
 
 Agreement counts each common entry with a browser and numeric major version
@@ -81,11 +81,16 @@ without downloading inputs or repeating the measurements.
   numbers measure warmed throughput, excluding setup, I/O and interprocess calls.
 - Native caches remain enabled for everyone, including hits on repeated strings.
   No external result cache is added. Compare the mixed set for distinct inputs.
-- Browser drivers extract family and major version via the browser API.
-  donatj also parses platform and Matomo includes engine information.
-  Full drivers also extract OS name and device model. donatj lacks a device
-  model and is omitted. Matomo skips optional bot detection. Native parsers
-  differ in scope, naming and coverage even with the same requested fields.
+- All seven [adapters](drivers.php) extract the browser family and major
+  version. WhichBrowser constructs a fresh full result for each UA, even
+  in the browser comparison. The other adapters use standalone functions
+  or reuse a parser with a new input. Some APIs also detect platform or engine.
+- Full parsing also requests the OS name and device model. donatj, Foroco
+  and Wolfcast lack a model field, so they appear only in the browser chart.
+  Matomo skips optional bot detection. Libraries differ in scope and coverage.
+- The additional Composer packages are [WhichBrowser](https://packagist.org/packages/whichbrowser/parser),
+  [Foroco](https://packagist.org/packages/foroco/php-browser-detection) and
+  [Wolfcast](https://packagist.org/packages/wolfcast/browser-detection).
 - Desktop, mobile, tablet and bot are separate samples of 1,000 requests each,
   allocated by cumulative frequency and shuffled with a fixed seed. The API
   gives no cross-group traffic shares. Latest repeats all available reference
@@ -107,7 +112,7 @@ without downloading inputs or repeating the measurements.
 ./bench full --weekly --compare
 ```
 
-These commands time native APIs in one process and check the local parser
-against sequential matching. Omit `--compare` for local methods only.
+These commands time local methods and the competing adapters in one process.
+They check the local parser against sequential matching. Omit `--compare` for local methods only.
 
 </details>

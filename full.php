@@ -13,14 +13,10 @@ foreach ($methods as $method) {
     $drivers[$method] = static fn ($ua) => $parser->setUA($ua)->$method();
 }
 if (in_array('--compare', $argv, true)) {
-    $uap = \UAParser\Parser::create();
-    $matomo = new DeviceDetector\DeviceDetector();
-    $matomo->skipBotDetection();
-    $drivers['uap-php'] = $uap->parse(...);
-    $drivers['matomo'] = static function ($ua) use ($matomo) {
-        $matomo->setUserAgent($ua);
-        $matomo->parse();
-    };
+    require __DIR__ . '/drivers.php';
+    foreach (array_diff(FULL_PARSERS, ['ua-parser-php']) as $name) {
+        $drivers[$name] = driver('full', $name);
+    }
 }
 if (in_array('--weekly', $argv, true)) {
     $sets = Extead\UAParser\Benchmarks\weeklyWorkloads(__DIR__ . '/useragents.json');

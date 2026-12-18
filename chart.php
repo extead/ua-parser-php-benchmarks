@@ -10,10 +10,11 @@ function latencyChart(array $median, int $count): array
     $high = max($low + 1, (int) ceil(log10(max($values))));
     $step = 560 / ($high - $low);
     $summary = number_format($count) . ' distinct User-Agents · Time per record · Lower is faster';
+    $height = 90 + count($tasks) * 94 + count($values) * 42 - 24;
     $svg = <<<SVG
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 548" font-family="Arial,sans-serif" fill="#122942">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 $height" font-family="Arial,sans-serif" fill="#122942">
       <title>$summary</title>
-      <rect width="960" height="548" fill="#fff" rx="16"/>
+      <rect width="960" height="$height" fill="#fff" rx="16"/>
       <text x="30" y="37" font-size="19" fill="#465d73">$summary</text>
       <text x="930" y="37" font-size="17" fill="#465d73" text-anchor="end">Log scale</text>
 
@@ -59,7 +60,7 @@ function latencyChart(array $median, int $count): array
             $y += 42;
         }
         $svg .= "</g>\n";
-        $top += 262;
+        $top += 94 + count($times) * 42;
     }
     return [$summary, $svg . "</svg>\n"];
 }

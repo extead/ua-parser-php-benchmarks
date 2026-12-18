@@ -46,7 +46,8 @@ foreach ($median as $mode => $sets) {
     }
 }
 $md .= "\n### Agreement with weekly browser labels\n\n";
-$md .= "| Task | ua-parser-php | donatj | uap-php | Matomo |\n|---|---:|---:|---:|---:|\n";
+$md .= '| Task | ' . implode(' | ', array_keys($data['versions'])) . " |\n";
+$md .= '|---|' . str_repeat('---:|', count($data['versions'])) . "\n";
 foreach ($data['agreement'] as $task => $counts) {
     $md .= '| ' . ucfirst($task) . ' |';
     foreach ($data['versions'] as $name => $_) {

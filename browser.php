@@ -2,9 +2,7 @@
 
 declare(strict_types=1);
 
-use DeviceDetector\Parser\Client\Browser;
 use Extead\UAParser\UAParser;
-use UAParser\UserAgentParser;
 
 require __DIR__ . '/inputs.php';
 
@@ -17,15 +15,10 @@ if (is_callable([UAParser::class, 'parseBrowser'])) {
     $drivers['ua-parser-php static'] = UAParser::parseBrowser(...);
 }
 if (in_array('--compare', $argv, true)) {
-    $uap = UserAgentParser::create();
-    $matomo = new Browser();
-    Browser::setVersionTruncation(Browser::VERSION_TRUNCATION_NONE);
-    $drivers['donatj'] = donatj\UserAgent\parse_user_agent(...);
-    $drivers['uap-php'] = $uap->parseUserAgent(...);
-    $drivers['matomo'] = static function ($ua) use ($matomo) {
-        $matomo->setUserAgent($ua);
-        return $matomo->parse();
-    };
+    require __DIR__ . '/drivers.php';
+    foreach (array_diff(array_keys(PARSERS), ['ua-parser-php']) as $name) {
+        $drivers[$name] = driver('browser', $name);
+    }
 }
 printf("PHP %s %s, PCRE JIT %s, CLI OPcache %s\n", PHP_VERSION, php_uname('m'), ini_get('pcre.jit'), ini_get('opcache.enable_cli'));
 if (in_array('--weekly', $argv, true)) {

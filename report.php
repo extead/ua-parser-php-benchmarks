@@ -7,6 +7,7 @@ use Random\Engine\Mt19937;
 use Random\Randomizer;
 
 require __DIR__ . '/inputs.php';
+require __DIR__ . '/drivers.php';
 
 function receive($pipe): int
 {
@@ -36,12 +37,8 @@ $report = [
     'snapshot_sha256' => hash_file('sha256', 'useragents.json'),
     'php' => PHP_VERSION, 'arch' => php_uname('m'),
     'pcre_jit' => ini_get('pcre.jit'), 'opcache_cli' => ini_get('opcache.enable_cli'),
-    'versions' => [
-        'ua-parser-php' => getenv('PARSER_REV'),
-        'donatj' => InstalledVersions::getPrettyVersion('donatj/phpuseragentparser'),
-        'uap-php' => InstalledVersions::getPrettyVersion('ua-parser/uap-php'),
-        'Matomo' => InstalledVersions::getPrettyVersion('matomo/device-detector'),
-    ],
+    'versions' => array_map(static fn ($package) => $package === null
+        ? getenv('PARSER_REV') : InstalledVersions::getPrettyVersion($package), PARSERS),
     'counts' => array_map('count', $sets),
     'label_count' => count($labels),
 ];
@@ -50,7 +47,7 @@ $random = new Randomizer(new Mt19937(42));
 foreach (['browser', 'full'] as $task) {
     $workers = [];
     foreach (array_keys($report['versions']) as $name) {
-        if ($task === 'full' && $name === 'donatj') {
+        if ($task === 'full' && !in_array($name, FULL_PARSERS, true)) {
             continue;
         }
         $proc = proc_open([PHP_BINARY, '-d', 'opcache.enable_cli=1', '-d', 'display_errors=stderr',

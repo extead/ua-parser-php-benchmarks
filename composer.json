@@ -5,6 +5,9 @@
     "require": {
         "donatj/phpuseragentparser": "^1.0",
         "ua-parser/uap-php": "^3.9",
-        "matomo/device-detector": "^6.0"
+        "matomo/device-detector": "^6.0",
+        "whichbrowser/parser": "^2.3",
+        "foroco/php-browser-detection": "^2.8",
+        "wolfcast/browser-detection": "^2.9"
     }
 }
