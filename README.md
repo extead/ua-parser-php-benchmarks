@@ -2,7 +2,7 @@
 
 <!-- results:start -->
 
-![1,534 distinct User-Agents · µs per record · Lower is faster](comparison.svg)
+![1,534 distinct User-Agents · seconds per record · Lower is faster](comparison.svg)
 
 <details>
 <summary>All six workloads, versions and label agreement</summary>
@@ -11,29 +11,29 @@ Weekly sample **2026-12-06 to 2026-12-13** · PHP 8.5.13 (aarch64) · PCRE JIT 1
 
 ua-parser-php `0f56099`  donatj `v1.12.0`  uap-php `v3.10.0`  Matomo `6.5.2`
 
-Median µs per UA across seven warmed batches. **Lower is faster.** [Raw batch times and snapshot hash](results.json)
+Median seconds per UA across seven warmed batches. **Lower is faster.** [Raw batch times and snapshot hash](results.json)
 
 ### Browser and major version
 
 | Workload | ua-parser-php | donatj | uap-php | Matomo |
 |---|---:|---:|---:|---:|
-| Desktop | **0.510** | 4.166 | 30.346 | 229.953 |
-| Mobile | **0.608** | 5.006 | 32.829 | 330.607 |
-| Tablet | **0.545** | 4.592 | 30.507 | 288.162 |
-| Bot | **1.030** | 1.415 | 26.025 | 138.445 |
-| Latest | **0.906** | 4.439 | 30.156 | 289.219 |
-| Mixed | **2.026** | 5.139 | 30.500 | 317.970 |
+| Desktop | **0.000000510** | 0.000004166 | 0.000030346 | 0.000229953 |
+| Mobile | **0.000000608** | 0.000005006 | 0.000032829 | 0.000330607 |
+| Tablet | **0.000000545** | 0.000004592 | 0.000030507 | 0.000288162 |
+| Bot | **0.000001030** | 0.000001415 | 0.000026025 | 0.000138445 |
+| Latest | **0.000000906** | 0.000004439 | 0.000030156 | 0.000289219 |
+| Mixed | **0.000002026** | 0.000005139 | 0.000030500 | 0.000317970 |
 
 ### Browser, major version, OS and model
 
 | Workload | ua-parser-php | uap-php | Matomo |
 |---|---:|---:|---:|
-| Desktop | **3.032** | 103.308 | 575.067 |
-| Mobile | **3.531** | 98.998 | 1389.975 |
-| Tablet | **4.714** | 96.676 | 818.174 |
-| Bot | **4.013** | 92.015 | 184.855 |
-| Latest | **4.348** | 101.671 | 2122.168 |
-| Mixed | **8.585** | 101.252 | 2226.087 |
+| Desktop | **0.000003032** | 0.000103308 | 0.000575067 |
+| Mobile | **0.000003531** | 0.000098998 | 0.001389975 |
+| Tablet | **0.000004714** | 0.000096676 | 0.000818174 |
+| Bot | **0.000004013** | 0.000092015 | 0.000184855 |
+| Latest | **0.000004348** | 0.000101671 | 0.002122168 |
+| Mixed | **0.000008585** | 0.000101252 | 0.002226087 |
 
 ### Agreement with weekly browser labels
 

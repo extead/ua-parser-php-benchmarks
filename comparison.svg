@@ -1,73 +1,73 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 548" font-family="Arial,sans-serif" fill="#122942">
-  <title>1,534 distinct User-Agents · µs per record · Lower is faster</title>
+  <title>1,534 distinct User-Agents · seconds per record · Lower is faster</title>
   <rect width="960" height="548" fill="#fff" rx="16"/>
-  <text x="30" y="37" font-size="19" fill="#465d73">1,534 distinct User-Agents · µs per record · Lower is faster</text>
+  <text x="30" y="37" font-size="19" fill="#465d73">1,534 distinct User-Agents · seconds per record · Lower is faster</text>
   <text x="930" y="37" font-size="17" fill="#465d73" text-anchor="end">Log scale</text>
   <g transform="translate(0 90)">
     <text x="30" font-size="25" font-weight="bold">Browser detection</text>
     <text x="930" text-anchor="end" font-size="19" font-weight="bold" fill="#00745c">ua-parser-php · 2.54× faster than donatj</text>
-<path d="M210 43V207" stroke="#dce5ed"/><text x="210" y="33" text-anchor="middle" fill="#60728a" font-size="16">1</text>
-<path d="M360 43V207" stroke="#dce5ed"/><text x="360" y="33" text-anchor="middle" fill="#60728a" font-size="16">10</text>
-<path d="M510 43V207" stroke="#dce5ed"/><text x="510" y="33" text-anchor="middle" fill="#60728a" font-size="16">100</text>
-<path d="M660 43V207" stroke="#dce5ed"/><text x="660" y="33" text-anchor="middle" fill="#60728a" font-size="16">1000</text>
-<path d="M810 43V207" stroke="#dce5ed"/><text x="810" y="33" text-anchor="middle" fill="#60728a" font-size="16">10000</text>
+<path d="M210 43V207" stroke="#dce5ed"/><text x="210" y="33" text-anchor="middle" fill="#60728a" font-size="16">0.000001</text>
+<path d="M350 43V207" stroke="#dce5ed"/><text x="350" y="33" text-anchor="middle" fill="#60728a" font-size="16">0.00001</text>
+<path d="M490 43V207" stroke="#dce5ed"/><text x="490" y="33" text-anchor="middle" fill="#60728a" font-size="16">0.0001</text>
+<path d="M630 43V207" stroke="#dce5ed"/><text x="630" y="33" text-anchor="middle" fill="#60728a" font-size="16">0.001</text>
+<path d="M770 43V207" stroke="#dce5ed"/><text x="770" y="33" text-anchor="middle" fill="#60728a" font-size="16">0.01</text>
   <g transform="translate(0 64)" font-size="20" fill="#00745c" font-weight="bold">
     <text x="30" y="7">ua-parser-php</text>
-    <path d="M210 0H810" stroke="#eef2f6" stroke-width="5"/>
-    <path d="M210 0H256.008" stroke="#008269" stroke-width="5"/>
-    <circle cx="256.008" r="8" fill="#008269"/>
-    <text x="930" y="7" text-anchor="end">2.03</text>
+    <path d="M210 0H770" stroke="#eef2f6" stroke-width="5"/>
+    <path d="M210 0H252.941" stroke="#008269" stroke-width="5"/>
+    <circle cx="252.941" r="8" fill="#008269"/>
+    <text x="930" y="7" text-anchor="end">0.00000203</text>
   </g>
   <g transform="translate(0 106)" font-size="20" fill="#334963" font-weight="normal">
     <text x="30" y="7">donatj</text>
-    <path d="M210 0H810" stroke="#eef2f6" stroke-width="5"/>
-    <path d="M210 0H316.632" stroke="#7990ab" stroke-width="5"/>
-    <circle cx="316.632" r="8" fill="#7990ab"/>
-    <text x="930" y="7" text-anchor="end">5.14</text>
+    <path d="M210 0H770" stroke="#eef2f6" stroke-width="5"/>
+    <path d="M210 0H309.523" stroke="#7990ab" stroke-width="5"/>
+    <circle cx="309.523" r="8" fill="#7990ab"/>
+    <text x="930" y="7" text-anchor="end">0.00000514</text>
   </g>
   <g transform="translate(0 148)" font-size="20" fill="#334963" font-weight="normal">
     <text x="30" y="7">uap-php</text>
-    <path d="M210 0H810" stroke="#eef2f6" stroke-width="5"/>
-    <path d="M210 0H432.645" stroke="#7990ab" stroke-width="5"/>
-    <circle cx="432.645" r="8" fill="#7990ab"/>
-    <text x="930" y="7" text-anchor="end">30.50</text>
+    <path d="M210 0H770" stroke="#eef2f6" stroke-width="5"/>
+    <path d="M210 0H417.802" stroke="#7990ab" stroke-width="5"/>
+    <circle cx="417.802" r="8" fill="#7990ab"/>
+    <text x="930" y="7" text-anchor="end">0.00003050</text>
   </g>
   <g transform="translate(0 190)" font-size="20" fill="#334963" font-weight="normal">
     <text x="30" y="7">Matomo</text>
-    <path d="M210 0H810" stroke="#eef2f6" stroke-width="5"/>
-    <path d="M210 0H585.358" stroke="#7990ab" stroke-width="5"/>
-    <circle cx="585.358" r="8" fill="#7990ab"/>
-    <text x="930" y="7" text-anchor="end">317.97</text>
+    <path d="M210 0H770" stroke="#eef2f6" stroke-width="5"/>
+    <path d="M210 0H560.334" stroke="#7990ab" stroke-width="5"/>
+    <circle cx="560.334" r="8" fill="#7990ab"/>
+    <text x="930" y="7" text-anchor="end">0.00031797</text>
   </g>
 </g>
   <g transform="translate(0 352)">
     <text x="30" font-size="25" font-weight="bold">Full parsing</text>
     <text x="930" text-anchor="end" font-size="19" font-weight="bold" fill="#00745c">ua-parser-php · 11.79× faster than uap-php</text>
-<path d="M210 43V165" stroke="#dce5ed"/><text x="210" y="33" text-anchor="middle" fill="#60728a" font-size="16">1</text>
-<path d="M360 43V165" stroke="#dce5ed"/><text x="360" y="33" text-anchor="middle" fill="#60728a" font-size="16">10</text>
-<path d="M510 43V165" stroke="#dce5ed"/><text x="510" y="33" text-anchor="middle" fill="#60728a" font-size="16">100</text>
-<path d="M660 43V165" stroke="#dce5ed"/><text x="660" y="33" text-anchor="middle" fill="#60728a" font-size="16">1000</text>
-<path d="M810 43V165" stroke="#dce5ed"/><text x="810" y="33" text-anchor="middle" fill="#60728a" font-size="16">10000</text>
+<path d="M210 43V165" stroke="#dce5ed"/><text x="210" y="33" text-anchor="middle" fill="#60728a" font-size="16">0.000001</text>
+<path d="M350 43V165" stroke="#dce5ed"/><text x="350" y="33" text-anchor="middle" fill="#60728a" font-size="16">0.00001</text>
+<path d="M490 43V165" stroke="#dce5ed"/><text x="490" y="33" text-anchor="middle" fill="#60728a" font-size="16">0.0001</text>
+<path d="M630 43V165" stroke="#dce5ed"/><text x="630" y="33" text-anchor="middle" fill="#60728a" font-size="16">0.001</text>
+<path d="M770 43V165" stroke="#dce5ed"/><text x="770" y="33" text-anchor="middle" fill="#60728a" font-size="16">0.01</text>
   <g transform="translate(0 64)" font-size="20" fill="#00745c" font-weight="bold">
     <text x="30" y="7">ua-parser-php</text>
-    <path d="M210 0H810" stroke="#eef2f6" stroke-width="5"/>
-    <path d="M210 0H350.065" stroke="#008269" stroke-width="5"/>
-    <circle cx="350.065" r="8" fill="#008269"/>
-    <text x="930" y="7" text-anchor="end">8.59</text>
+    <path d="M210 0H770" stroke="#eef2f6" stroke-width="5"/>
+    <path d="M210 0H340.727" stroke="#008269" stroke-width="5"/>
+    <circle cx="340.727" r="8" fill="#008269"/>
+    <text x="930" y="7" text-anchor="end">0.00000859</text>
   </g>
   <g transform="translate(0 106)" font-size="20" fill="#334963" font-weight="normal">
     <text x="30" y="7">uap-php</text>
-    <path d="M210 0H810" stroke="#eef2f6" stroke-width="5"/>
-    <path d="M210 0H510.81" stroke="#7990ab" stroke-width="5"/>
-    <circle cx="510.81" r="8" fill="#7990ab"/>
-    <text x="930" y="7" text-anchor="end">101.25</text>
+    <path d="M210 0H770" stroke="#eef2f6" stroke-width="5"/>
+    <path d="M210 0H490.756" stroke="#7990ab" stroke-width="5"/>
+    <circle cx="490.756" r="8" fill="#7990ab"/>
+    <text x="930" y="7" text-anchor="end">0.00010125</text>
   </g>
   <g transform="translate(0 148)" font-size="20" fill="#334963" font-weight="normal">
     <text x="30" y="7">Matomo</text>
-    <path d="M210 0H810" stroke="#eef2f6" stroke-width="5"/>
-    <path d="M210 0H712.131" stroke="#7990ab" stroke-width="5"/>
-    <circle cx="712.131" r="8" fill="#7990ab"/>
-    <text x="930" y="7" text-anchor="end">2226.09</text>
+    <path d="M210 0H770" stroke="#eef2f6" stroke-width="5"/>
+    <path d="M210 0H678.656" stroke="#7990ab" stroke-width="5"/>
+    <circle cx="678.656" r="8" fill="#7990ab"/>
+    <text x="930" y="7" text-anchor="end">0.00222609</text>
   </g>
 </g>
 </svg>

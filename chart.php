@@ -8,8 +8,8 @@ function latencyChart(array $median, int $count): array
     $values = array_merge(array_values($median['browser']['mixed']), array_values($median['full']['mixed']));
     $low = (int) floor(log10(min($values)));
     $high = max($low + 1, (int) ceil(log10(max($values))));
-    $step = 600 / ($high - $low);
-    $summary = number_format($count) . ' distinct User-Agents · µs per record · Lower is faster';
+    $step = 560 / ($high - $low);
+    $summary = number_format($count) . ' distinct User-Agents · seconds per record · Lower is faster';
     $svg = <<<SVG
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 548" font-family="Arial,sans-serif" fill="#122942">
       <title>$summary</title>
@@ -34,22 +34,22 @@ function latencyChart(array $median, int $count): array
         $end = 64 + (count($times) - 1) * 42 + 17;
         for ($i = $low; $i <= $high; ++$i) {
             $x = 210 + ($i - $low) * $step;
-            $tick = 10 ** $i;
+            $tick = number_format(10 ** $i, max(0, -$i), '.', '');
             $svg .= "<path d=\"M$x 43V$end\" stroke=\"#dce5ed\"/><text x=\"$x\" y=\"33\" text-anchor=\"middle\" fill=\"#60728a\" font-size=\"16\">$tick</text>\n";
         }
         $y = 64;
-        foreach ($times as $name => $us) {
-            $width = round((log10($us) - $low) * $step, 3);
+        foreach ($times as $name => $seconds) {
+            $width = round((log10($seconds) - $low) * $step, 3);
             $x = 210 + $width;
-            $best = $us === $rank[0];
+            $best = $seconds === $rank[0];
             $ink = $best ? '#00745c' : '#334963';
             $color = $best ? '#008269' : '#7990ab';
             $weight = $best ? 'bold' : 'normal';
-            $value = number_format($us, 2, '.', '');
+            $value = number_format($seconds, 8, '.', '');
             $svg .= <<<SVG
               <g transform="translate(0 $y)" font-size="20" fill="$ink" font-weight="$weight">
                 <text x="30" y="7">$name</text>
-                <path d="M210 0H810" stroke="#eef2f6" stroke-width="5"/>
+                <path d="M210 0H770" stroke="#eef2f6" stroke-width="5"/>
                 <path d="M210 0H$x" stroke="$color" stroke-width="5"/>
                 <circle cx="$x" r="8" fill="$color"/>
                 <text x="930" y="7" text-anchor="end">$value</text>
