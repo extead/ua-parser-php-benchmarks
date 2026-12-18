@@ -13,8 +13,8 @@ foreach ($data['batch_ns'] as $mode => $batches) {
                 throw new RuntimeException("Incomplete samples for $mode / $set / $library");
             }
             sort($samples);
-            $seconds = $samples[3] / $data['counts'][$set] / 1_000_000_000;
-            $median[$mode][$set][$library] = $seconds;
+            $ms = $samples[3] / $data['counts'][$set] / 1_000_000;
+            $median[$mode][$set][$library] = $ms;
         }
     }
 }
@@ -29,7 +29,7 @@ foreach ($data['versions'] as $name => $version) {
     $md .= "$name `$version`  ";
 }
 $md = rtrim($md) . "\n\n";
-$md .= "Median seconds per UA across seven warmed batches. **Lower is faster.** [Raw batch times and snapshot hash](results.json)\n";
+$md .= "Median ms per UA across seven warmed batches. **Lower is faster.** [Raw batch times and snapshot hash](results.json)\n";
 
 foreach ($median as $mode => $sets) {
     $title = $mode === 'browser' ? 'Browser and major version' : 'Browser, major version, OS and model';
@@ -38,9 +38,9 @@ foreach ($median as $mode => $sets) {
     foreach ($sets as $set => $results) {
         $label = ucfirst(str_replace('common.', '', $set));
         $md .= "| $label |";
-        foreach ($results as $seconds) {
-            $value = number_format($seconds, 9, '.', '');
-            $md .= $seconds === min($results) ? " **$value** |" : " $value |";
+        foreach ($results as $ms) {
+            $value = number_format($ms, 6, '.', '');
+            $md .= $ms === min($results) ? " **$value** |" : " $value |";
         }
         $md .= "\n";
     }

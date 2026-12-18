@@ -35,17 +35,17 @@ function latencyChart(array $median, int $count): array
         for ($i = $low; $i <= $high; ++$i) {
             $x = 210 + ($i - $low) * $step;
             $tick = number_format(10 ** $i, max(0, -$i), '.', '');
-            $svg .= "<path d=\"M$x 43V$end\" stroke=\"#dce5ed\"/><text x=\"$x\" y=\"33\" text-anchor=\"middle\" fill=\"#60728a\" font-size=\"16\">{$tick} s</text>\n";
+            $svg .= "<path d=\"M$x 43V$end\" stroke=\"#dce5ed\"/><text x=\"$x\" y=\"33\" text-anchor=\"middle\" fill=\"#60728a\" font-size=\"16\">{$tick} ms</text>\n";
         }
         $y = 64;
-        foreach ($times as $name => $seconds) {
-            $width = round((log10($seconds) - $low) * $step, 3);
+        foreach ($times as $name => $ms) {
+            $width = round((log10($ms) - $low) * $step, 3);
             $x = 210 + $width;
-            $best = $seconds === $rank[0];
+            $best = $ms === $rank[0];
             $ink = $best ? '#00745c' : '#334963';
             $color = $best ? '#008269' : '#7990ab';
             $weight = $best ? 'bold' : 'normal';
-            $value = number_format($seconds, 8, '.', '');
+            $value = number_format($ms, 5, '.', '');
             $svg .= <<<SVG
               <g transform="translate(0 $y)" font-size="20" fill="$ink" font-weight="$weight">
                 <text x="30" y="7">$name</text>
