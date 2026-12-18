@@ -1,0 +1,10 @@
+{
+    "name": "extead/ua-parser-benchmarks",
+    "description": "Isolated dependencies for local browser comparisons",
+    "license": "AGPL-3.0-or-later",
+    "require": {
+        "donatj/phpuseragentparser": "^1.0",
+        "ua-parser/uap-php": "^3.9",
+        "matomo/device-detector": "^6.0"
+    }
+}
