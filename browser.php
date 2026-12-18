@@ -31,7 +31,13 @@ if (in_array('--compare', $argv, true)) {
     };
 }
 printf("PHP %s %s, PCRE JIT %s, CLI OPcache %s\n", PHP_VERSION, php_uname('m'), ini_get('pcre.jit'), ini_get('opcache.enable_cli'));
-foreach (Extead\UAParser\Benchmarks\workloads() as $label => $inputs) {
+if (in_array('--weekly', $argv, true)) {
+    require __DIR__ . '/weekly.php';
+    $sets = Extead\UAParser\Benchmarks\weeklyWorkloads(__DIR__ . '/useragents.json');
+} else {
+    $sets = Extead\UAParser\Benchmarks\workloads();
+}
+foreach ($sets as $label => $inputs) {
     $reference = new UAParser('', ['browser' => []]);
     foreach ($inputs as $ua) {
         $expected = $reference->setUA($ua)->getBrowser();
