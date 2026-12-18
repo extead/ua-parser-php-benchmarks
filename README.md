@@ -1,12 +1,11 @@
 # ua-parser-php benchmarks
 
-Compare PHP User-Agent parsers on the same inputs. The report uses separate
-processes and a common output format for each task.
-
 <!-- results:start -->
-## Benchmark results
 
-![ua-parser-php leads in 12 of 12 comparisons. Microseconds per User-Agent on a logarithmic scale, lower is faster.](comparison.svg)
+![1,534 distinct User-Agents · µs per record · Lower is faster](comparison.svg)
+
+<details>
+<summary>All six workloads, versions and label agreement</summary>
 
 Weekly sample **2026-12-06 to 2026-12-13** · PHP 8.5.13 (aarch64) · PCRE JIT 1 · CLI OPcache 1
 
@@ -50,7 +49,10 @@ once, independent of its traffic weight. The check compares both fields after
 The API labels are a reference, not verified ground truth. OS and device
 accuracy are unscored. The bot row measures parsing bot strings, not bot detection.
 
-## Reproduce the report
+</details>
+
+<details>
+<summary>Run the benchmarks</summary>
 
 Place this AGPL-3.0-or-later repository beside a PHP 8.2+ `ua-parser-php`
 checkout on branch `2.x`. Docker mounts the parser read-only. Use a clean
@@ -67,7 +69,10 @@ JSON snapshot to reproduce the same inputs. Verify its SHA-256 in `results.json`
 Run `./bench render` to regenerate the SVG and README from existing results
 without downloading inputs or repeating the measurements.
 
-## Method
+</details>
+
+<details>
+<summary>Methodology</summary>
 
 - Each task uses one persistent PHP process per library. The parent runs one
   worker at a time in seeded shuffled order. Each worker gets identical batches,
@@ -90,7 +95,10 @@ without downloading inputs or repeating the measurements.
   Each step to the right means ten times more time per UA. Green marks the
   shortest time per workload. Ratios use unrounded measurements.
 
-## Diagnostic runs
+</details>
+
+<details>
+<summary>Diagnostic runs</summary>
 
 ```sh
 ./bench browser --compare
@@ -101,3 +109,5 @@ without downloading inputs or repeating the measurements.
 
 These commands time native APIs in one process and check the local parser
 against sequential matching. Omit `--compare` for local methods only.
+
+</details>

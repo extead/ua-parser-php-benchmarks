@@ -19,9 +19,10 @@ foreach ($data['batch_ns'] as $mode => $batches) {
     }
 }
 
-[$summary, $svg] = latencyChart($median);
+[$summary, $svg] = latencyChart($median, $data['counts']['mixed']);
 $period = $data['period'];
-$md = "## Benchmark results\n\n![$summary. Microseconds per User-Agent on a logarithmic scale, lower is faster.](comparison.svg)\n\n";
+$md = "\n![$summary](comparison.svg)\n\n";
+$md .= "<details>\n<summary>All six workloads, versions and label agreement</summary>\n\n";
 $md .= "Weekly sample **{$period['start']} to {$period['end']}** · PHP {$data['php']} ({$data['arch']})";
 $md .= " · PCRE JIT {$data['pcre_jit']} · CLI OPcache {$data['opcache_cli']}\n\n";
 foreach ($data['versions'] as $name => $version) {
