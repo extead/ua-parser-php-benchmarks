@@ -25,14 +25,14 @@
     "label_count": 51,
     "agreement": {
         "browser": {
-            "extead": 48,
-            "donatj": 46,
-            "uap-php": 49,
+            "extead": 49,
+            "donatj": 47,
+            "uap-php": 50,
             "Matomo": 51
         },
         "full": {
-            "extead": 48,
-            "uap-php": 49,
+            "extead": 49,
+            "uap-php": 50,
             "Matomo": 51
         }
     },

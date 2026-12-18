@@ -75,6 +75,7 @@ function family(string $value): string
         'mobile firefox', 'firefox mobile', 'firefox ios', 'fxios' => 'firefox',
         'microsoft edge', 'edge mobile' => 'edge',
         'mobile silk', 'amazon silk' => 'silk',
+        'kindle browser' => 'kindle',
         'chrome webview', 'chrome mobile webview', 'android webview' => 'webview',
         default => $name,
     };

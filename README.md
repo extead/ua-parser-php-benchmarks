@@ -40,8 +40,8 @@ Median µs per UA across seven warmed batches. **Lower is faster.** [Raw batch t
 
 | Task | extead | donatj | uap-php | Matomo |
 |---|---:|---:|---:|---:|
-| Browser | 48/51 | 46/51 | 49/51 | 51/51 |
-| Full | 48/51 | — | 49/51 | 51/51 |
+| Browser | 49/51 | 47/51 | 50/51 | 51/51 |
+| Full | 49/51 | — | 50/51 | 51/51 |
 <!-- results:end -->
 
 Agreement counts each common entry with a browser and numeric major version
