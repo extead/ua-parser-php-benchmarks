@@ -15,10 +15,9 @@ foreach ($methods as $method) {
 if (in_array('--compare', $argv, true)) {
     $uap = \UAParser\Parser::create();
     $matomo = new DeviceDetector\DeviceDetector();
+    $matomo->skipBotDetection();
     $drivers['uap-php'] = $uap->parse(...);
     $drivers['matomo'] = static function ($ua) use ($matomo) {
-        // Matomo otherwise reuses the previous result on consecutive identical UAs.
-        $matomo->setUserAgent('');
         $matomo->setUserAgent($ua);
         $matomo->parse();
     };

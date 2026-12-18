@@ -13,7 +13,7 @@ function weeklyWorkloads(string $file): array
     $raw = file_get_contents($file);
     $response = json_decode($raw, true, flags: JSON_THROW_ON_ERROR)['response'];
     $period = $response['period'];
-    printf("useragents.me %s to %s, SHA256 %s\n", $period['start'], $period['end'], hash('sha256', $raw));
+    fprintf(STDERR, "useragents.me %s to %s, SHA256 %s\n", $period['start'], $period['end'], hash('sha256', $raw));
     $random = new Randomizer(new Mt19937(42));
     $sets = [];
     foreach (['desktop', 'mobile', 'tablet', 'bot'] as $group) {

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 830" font-family="Arial,sans-serif" fill="#182d40">
+<title>Median microseconds per UA. Lower is faster. Logarithmic scale.</title>
+<rect width="960" height="830" fill="#fff" rx="18"/>
+<text x="28" y="40" font-size="24" font-weight="bold">Parse time per User-Agent</text>
+<text x="930" y="39" text-anchor="end" font-size="16">µs · logarithmic scale · lower is faster</text>
+<g transform="translate(34 76)"><circle r="6" fill="#006b68"/><text x="14" y="5" font-size="17">extead</text></g>
+<g transform="translate(204 76)"><circle r="6" fill="#bd4800"/><text x="14" y="5" font-size="17">donatj</text></g>
+<g transform="translate(374 76)"><circle r="6" fill="#3359c6"/><text x="14" y="5" font-size="17">uap-php</text></g>
+<g transform="translate(544 76)"><circle r="6" fill="#883fa3"/><text x="14" y="5" font-size="17">Matomo</text></g>
+<text x="28" y="130" font-size="19" font-weight="bold">Browser and major version</text>
+<g transform="translate(160 130)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">0.1</text></g>
+<g transform="translate(309.6 130)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">1</text></g>
+<g transform="translate(459.2 130)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">10</text></g>
+<g transform="translate(608.8 130)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">100</text></g>
+<g transform="translate(758.4 130)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">1000</text></g>
+<g transform="translate(908 130)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">10000</text></g>
+<g transform="translate(0 190)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Desktop</text>
+<circle cx="265.9" cy="-12" r="5.5" fill="#006b68"><title>extead · 0.510 µs</title></circle>
+<circle cx="402.31" cy="-4" r="5.5" fill="#bd4800"><title>donatj · 4.166 µs</title></circle>
+<circle cx="531.32" cy="4" r="5.5" fill="#3359c6"><title>uap-php · 30.346 µs</title></circle>
+<circle cx="662.9" cy="12" r="5.5" fill="#883fa3"><title>Matomo · 229.953 µs</title></circle>
+</g>
+<g transform="translate(0 234)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Mobile</text>
+<circle cx="277.22" cy="-12" r="5.5" fill="#006b68"><title>extead · 0.608 µs</title></circle>
+<circle cx="414.24" cy="-4" r="5.5" fill="#bd4800"><title>donatj · 5.006 µs</title></circle>
+<circle cx="536.43" cy="4" r="5.5" fill="#3359c6"><title>uap-php · 32.829 µs</title></circle>
+<circle cx="686.49" cy="12" r="5.5" fill="#883fa3"><title>Matomo · 330.607 µs</title></circle>
+</g>
+<g transform="translate(0 278)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Tablet</text>
+<circle cx="270.11" cy="-12" r="5.5" fill="#006b68"><title>extead · 0.545 µs</title></circle>
+<circle cx="408.64" cy="-4" r="5.5" fill="#bd4800"><title>donatj · 4.592 µs</title></circle>
+<circle cx="531.67" cy="4" r="5.5" fill="#3359c6"><title>uap-php · 30.507 µs</title></circle>
+<circle cx="677.56" cy="12" r="5.5" fill="#883fa3"><title>Matomo · 288.162 µs</title></circle>
+</g>
+<g transform="translate(0 322)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Bot</text>
+<circle cx="311.55" cy="-12" r="5.5" fill="#006b68"><title>extead · 1.030 µs</title></circle>
+<circle cx="332.17" cy="-4" r="5.5" fill="#bd4800"><title>donatj · 1.415 µs</title></circle>
+<circle cx="521.34" cy="4" r="5.5" fill="#3359c6"><title>uap-php · 26.025 µs</title></circle>
+<circle cx="629.94" cy="12" r="5.5" fill="#883fa3"><title>Matomo · 138.445 µs</title></circle>
+</g>
+<g transform="translate(0 366)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Latest</text>
+<circle cx="303.15" cy="-12" r="5.5" fill="#006b68"><title>extead · 0.906 µs</title></circle>
+<circle cx="406.44" cy="-4" r="5.5" fill="#bd4800"><title>donatj · 4.439 µs</title></circle>
+<circle cx="530.91" cy="4" r="5.5" fill="#3359c6"><title>uap-php · 30.156 µs</title></circle>
+<circle cx="677.8" cy="12" r="5.5" fill="#883fa3"><title>Matomo · 289.219 µs</title></circle>
+</g>
+<g transform="translate(0 410)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Mixed</text>
+<circle cx="355.49" cy="-12" r="5.5" fill="#006b68"><title>extead · 2.026 µs</title></circle>
+<circle cx="415.95" cy="-4" r="5.5" fill="#bd4800"><title>donatj · 5.139 µs</title></circle>
+<circle cx="531.65" cy="4" r="5.5" fill="#3359c6"><title>uap-php · 30.500 µs</title></circle>
+<circle cx="683.96" cy="12" r="5.5" fill="#883fa3"><title>Matomo · 317.970 µs</title></circle>
+</g>
+<text x="28" y="490" font-size="19" font-weight="bold">Browser, major version, OS and model</text>
+<g transform="translate(160 490)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">0.1</text></g>
+<g transform="translate(309.6 490)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">1</text></g>
+<g transform="translate(459.2 490)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">10</text></g>
+<g transform="translate(608.8 490)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">100</text></g>
+<g transform="translate(758.4 490)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">1000</text></g>
+<g transform="translate(908 490)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">10000</text></g>
+<g transform="translate(0 550)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Desktop</text>
+<circle cx="381.67" cy="-8" r="5.5" fill="#006b68"><title>extead · 3.032 µs</title></circle>
+<circle cx="610.91" cy="0" r="5.5" fill="#3359c6"><title>uap-php · 103.308 µs</title></circle>
+<circle cx="722.45" cy="8" r="5.5" fill="#883fa3"><title>Matomo · 575.067 µs</title></circle>
+</g>
+<g transform="translate(0 594)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Mobile</text>
+<circle cx="391.57" cy="-8" r="5.5" fill="#006b68"><title>extead · 3.531 µs</title></circle>
+<circle cx="608.15" cy="0" r="5.5" fill="#3359c6"><title>uap-php · 98.998 µs</title></circle>
+<circle cx="779.79" cy="8" r="5.5" fill="#883fa3"><title>Matomo · 1389.975 µs</title></circle>
+</g>
+<g transform="translate(0 638)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Tablet</text>
+<circle cx="410.34" cy="-8" r="5.5" fill="#006b68"><title>extead · 4.714 µs</title></circle>
+<circle cx="606.6" cy="0" r="5.5" fill="#3359c6"><title>uap-php · 96.676 µs</title></circle>
+<circle cx="745.36" cy="8" r="5.5" fill="#883fa3"><title>Matomo · 818.174 µs</title></circle>
+</g>
+<g transform="translate(0 682)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Bot</text>
+<circle cx="399.88" cy="-8" r="5.5" fill="#006b68"><title>extead · 4.013 µs</title></circle>
+<circle cx="603.39" cy="0" r="5.5" fill="#3359c6"><title>uap-php · 92.015 µs</title></circle>
+<circle cx="648.72" cy="8" r="5.5" fill="#883fa3"><title>Matomo · 184.855 µs</title></circle>
+</g>
+<g transform="translate(0 726)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Latest</text>
+<circle cx="405.09" cy="-8" r="5.5" fill="#006b68"><title>extead · 4.348 µs</title></circle>
+<circle cx="609.88" cy="0" r="5.5" fill="#3359c6"><title>uap-php · 101.671 µs</title></circle>
+<circle cx="807.29" cy="8" r="5.5" fill="#883fa3"><title>Matomo · 2122.168 µs</title></circle>
+</g>
+<g transform="translate(0 770)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Mixed</text>
+<circle cx="449.29" cy="-8" r="5.5" fill="#006b68"><title>extead · 8.585 µs</title></circle>
+<circle cx="609.61" cy="0" r="5.5" fill="#3359c6"><title>uap-php · 101.252 µs</title></circle>
+<circle cx="810.39" cy="8" r="5.5" fill="#883fa3"><title>Matomo · 2226.087 µs</title></circle>
+</g>
+</svg>

@@ -1,57 +1,101 @@
 # ua-parser-php benchmarks
 
-Browser and full parser comparisons for PHP 8.2+ under AGPL-3.0-or-later.
-Place this repository next to a checkout of `ua-parser-php` on branch `2.x`.
-The Docker wrapper mounts that checkout read-only and tests its current
-source and fixtures. Only the benchmark checkout needs Composer dependencies.
+Compare PHP User-Agent parsers on the same inputs. The report uses separate
+processes and a common output format for each task.
+
+<!-- results:start -->
+## Benchmark results
+
+Weekly sample **2026-12-06 to 2026-12-13** · PHP 8.5.13 (aarch64) · PCRE JIT 1 · CLI OPcache 1
+
+extead `0f56099`  donatj `v1.12.0`  uap-php `v3.10.0`  Matomo `6.5.2`
+
+![Browser and full parse latency on six workloads, lower is faster](comparison.svg)
+
+Median µs per UA across seven warmed batches. **Lower is faster.** [Raw batch times and snapshot hash](results.json)
+
+### Browser and major version
+
+| Workload | extead | donatj | uap-php | Matomo |
+|---|---:|---:|---:|---:|
+| Desktop | 0.510 | 4.166 | 30.346 | 229.953 |
+| Mobile | 0.608 | 5.006 | 32.829 | 330.607 |
+| Tablet | 0.545 | 4.592 | 30.507 | 288.162 |
+| Bot | 1.030 | 1.415 | 26.025 | 138.445 |
+| Latest | 0.906 | 4.439 | 30.156 | 289.219 |
+| Mixed | 2.026 | 5.139 | 30.500 | 317.970 |
+
+### Browser, major version, OS and model
+
+| Workload | extead | uap-php | Matomo |
+|---|---:|---:|---:|
+| Desktop | 3.032 | 103.308 | 575.067 |
+| Mobile | 3.531 | 98.998 | 1389.975 |
+| Tablet | 4.714 | 96.676 | 818.174 |
+| Bot | 4.013 | 92.015 | 184.855 |
+| Latest | 4.348 | 101.671 | 2122.168 |
+| Mixed | 8.585 | 101.252 | 2226.087 |
+
+### Agreement with weekly browser labels
+
+| Task | extead | donatj | uap-php | Matomo |
+|---|---:|---:|---:|---:|
+| Browser | 48/51 | 46/51 | 49/51 | 51/51 |
+| Full | 48/51 | — | 49/51 | 51/51 |
+<!-- results:end -->
+
+Agreement counts each common entry with a browser and numeric major version
+once, independent of its traffic weight. The check compares both fields after
+[normalizing family aliases](worker.php). Missing predictions count as misses.
+The API labels are a reference, not verified ground truth. OS and device
+accuracy are unscored. The bot row measures parsing bot strings, not bot detection.
+
+## Reproduce the report
+
+Place this AGPL-3.0-or-later repository beside a PHP 8.2+ `ua-parser-php`
+checkout on branch `2.x`. Docker mounts the parser read-only. Use a clean
+checkout at the reported revision to reproduce the parser source.
 
 ```sh
 ./bench install
-./bench browser --compare
-./bench full --compare
+curl -L --fail https://useragents.me/api -o useragents.json
+./bench report
 ```
 
-## Browser detection
+The [weekly API](https://useragents.me/api) changes over time. Keep the ignored
+JSON snapshot to reproduce the same inputs. Verify its SHA-256 in `results.json`.
+Run `./bench render` to regenerate the SVG and README from existing results
+without downloading inputs or repeating the measurements.
 
-Omit `--compare` to measure only this package. The script checks this package's
-outputs against the ordered mapper, warms each parser, alternates execution
-order and reports the median of seven passes. The modern workload varies versions
-across eight synthetic layouts. The mixed workload deduplicates the five upstream
-UA fixture sets. Neither represents a measured traffic distribution.
+## Method
 
-The comparison times each API returning its native result. Names, version
-precision and extra fields differ. In particular, donatj also detects the
-platform and Matomo's browser parser returns engine information. Startup and
-rule loading are excluded. These measurements do not compare detection accuracy.
+- Each task uses one persistent PHP process per library. The parent runs one
+  worker at a time in seeded shuffled order. Each worker gets identical batches,
+  one warm-up per workload, then seven timed passes with a monotonic clock.
+  The report divides the median batch duration by the request count. These
+  numbers measure warmed throughput, excluding setup, I/O and interprocess calls.
+- Native caches remain enabled for everyone, including hits on repeated strings.
+  No external result cache is added. Compare the mixed set for distinct inputs.
+- Browser drivers extract family and major version via the browser API.
+  donatj also parses platform and Matomo includes engine information.
+  Full drivers also extract OS name and device model. donatj lacks a device
+  model and is omitted. Matomo skips optional bot detection. Native parsers
+  differ in scope, naming and coverage even with the same requested fields.
+- Desktop, mobile, tablet and bot are separate samples of 1,000 requests each,
+  allocated by cumulative frequency and shuffled with a fixed seed. The API
+  gives no cross-group traffic shares. Latest repeats all available reference
+  entries equally. Mixed deduplicates five upstream fixture sets.
+- Measurements describe one machine and snapshot. CPU load and PHP settings
+  can change the results. The graph uses a logarithmic horizontal axis.
 
-## Full parsing
-
-Each measurement includes `setUA()` and one method call on a reused parser.
-The script reports the median of seven warmed passes. The third workload
-uses strings from the extension fixtures with the default parser. Only the
-bot predicates enable their built-in bot rules.
-
-### Weekly useragents.me workloads
-
-Download one [API snapshot](https://useragents.me/api) for both benchmarks.
-The JSON is ignored by Git. Keep a copy to reproduce a given week. Both
-scripts print the period and SHA-256 of their input. Install the isolated
-benchmark dependencies above before using `--compare`.
+## Diagnostic runs
 
 ```sh
-curl -L --fail https://useragents.me/api -o useragents.json
-./bench full --weekly --compare
+./bench browser --compare
+./bench full --compare
 ./bench browser --weekly --compare
+./bench full --weekly --compare
 ```
 
-Each common group contains 1,000 requests allocated by cumulative frequency
-within that group, rounded to whole requests and shuffled with a fixed seed.
-The API gives no relative traffic volumes across groups. The separate
-`latest` workload repeats every available reference entry equally.
-
-Compare `getResult` with the native full parsers. uap-php returns browser,
-OS and device. Matomo also checks bots and can stop early for them. Its
-previous UA is cleared before each call to force parsing of repeated inputs.
-Our default `getResult` excludes optional bot rules. See `isBot` for the
-separate cost of bot classification. The checks against our sequential
-rules verify consistency only. They do not establish detection accuracy.
+These commands time native APIs in one process and check the local parser
+against sequential matching. Omit `--compare` for local methods only.

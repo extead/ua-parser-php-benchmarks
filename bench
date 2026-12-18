@@ -7,11 +7,11 @@ if [ ! -f ../ua-parser-php/src/UAParser.php ]; then
 fi
 case "${1:-}" in
     install) set -- install --no-plugins --no-scripts ;;
-    browser|full)
+    browser|full|report|render)
         script="$1.php"
         shift
         set -- php -d opcache.enable_cli=1 "$script" "$@"
         ;;
-    *) echo "Usage: ./bench install | ./bench {browser|full} [--weekly] [--compare]" >&2; exit 1 ;;
+    *) echo "Usage: ./bench install | ./bench {browser|full|report|render} [--weekly] [--compare]" >&2; exit 1 ;;
 esac
-exec docker run --rm -v "$PWD:/app" -v "$PWD/../ua-parser-php:/ua-parser-php:ro" -w /app composer:2 "$@"
+exec docker run --rm -e "PARSER_REV=$(git -C ../ua-parser-php rev-parse --short HEAD)" -v "$PWD:/app" -v "$PWD/../ua-parser-php:/ua-parser-php:ro" -w /app composer:2 "$@"
