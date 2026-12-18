@@ -6,39 +6,39 @@ processes and a common output format for each task.
 <!-- results:start -->
 ## Benchmark results
 
+![ua-parser-php leads in 12 of 12 comparisons. Microseconds per User-Agent on a logarithmic scale, lower is faster.](comparison.svg)
+
 Weekly sample **2026-12-06 to 2026-12-13** · PHP 8.5.13 (aarch64) · PCRE JIT 1 · CLI OPcache 1
 
-extead `0f56099`  donatj `v1.12.0`  uap-php `v3.10.0`  Matomo `6.5.2`
-
-![Browser and full parse latency on six workloads, lower is faster](comparison.svg)
+ua-parser-php `0f56099`  donatj `v1.12.0`  uap-php `v3.10.0`  Matomo `6.5.2`
 
 Median µs per UA across seven warmed batches. **Lower is faster.** [Raw batch times and snapshot hash](results.json)
 
 ### Browser and major version
 
-| Workload | extead | donatj | uap-php | Matomo |
+| Workload | ua-parser-php | donatj | uap-php | Matomo |
 |---|---:|---:|---:|---:|
-| Desktop | 0.510 | 4.166 | 30.346 | 229.953 |
-| Mobile | 0.608 | 5.006 | 32.829 | 330.607 |
-| Tablet | 0.545 | 4.592 | 30.507 | 288.162 |
-| Bot | 1.030 | 1.415 | 26.025 | 138.445 |
-| Latest | 0.906 | 4.439 | 30.156 | 289.219 |
-| Mixed | 2.026 | 5.139 | 30.500 | 317.970 |
+| Desktop | **0.510** | 4.166 | 30.346 | 229.953 |
+| Mobile | **0.608** | 5.006 | 32.829 | 330.607 |
+| Tablet | **0.545** | 4.592 | 30.507 | 288.162 |
+| Bot | **1.030** | 1.415 | 26.025 | 138.445 |
+| Latest | **0.906** | 4.439 | 30.156 | 289.219 |
+| Mixed | **2.026** | 5.139 | 30.500 | 317.970 |
 
 ### Browser, major version, OS and model
 
-| Workload | extead | uap-php | Matomo |
+| Workload | ua-parser-php | uap-php | Matomo |
 |---|---:|---:|---:|
-| Desktop | 3.032 | 103.308 | 575.067 |
-| Mobile | 3.531 | 98.998 | 1389.975 |
-| Tablet | 4.714 | 96.676 | 818.174 |
-| Bot | 4.013 | 92.015 | 184.855 |
-| Latest | 4.348 | 101.671 | 2122.168 |
-| Mixed | 8.585 | 101.252 | 2226.087 |
+| Desktop | **3.032** | 103.308 | 575.067 |
+| Mobile | **3.531** | 98.998 | 1389.975 |
+| Tablet | **4.714** | 96.676 | 818.174 |
+| Bot | **4.013** | 92.015 | 184.855 |
+| Latest | **4.348** | 101.671 | 2122.168 |
+| Mixed | **8.585** | 101.252 | 2226.087 |
 
 ### Agreement with weekly browser labels
 
-| Task | extead | donatj | uap-php | Matomo |
+| Task | ua-parser-php | donatj | uap-php | Matomo |
 |---|---:|---:|---:|---:|
 | Browser | 49/51 | 47/51 | 50/51 | 51/51 |
 | Full | 49/51 | — | 50/51 | 51/51 |
@@ -86,7 +86,9 @@ without downloading inputs or repeating the measurements.
   gives no cross-group traffic shares. Latest repeats all available reference
   entries equally. Mixed deduplicates five upstream fixture sets.
 - Measurements describe one machine and snapshot. CPU load and PHP settings
-  can change the results. The graph uses a logarithmic horizontal axis.
+  can change the results. Both panels use the same logarithmic scale.
+  Each step to the right means ten times more time per UA. Green marks the
+  shortest time per workload. Ratios use unrounded measurements.
 
 ## Diagnostic runs
 

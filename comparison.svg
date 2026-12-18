@@ -1,90 +1,414 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 830" font-family="Arial,sans-serif" fill="#182d40">
-<title>Median microseconds per UA. Lower is faster. Logarithmic scale.</title>
-<rect width="960" height="830" fill="#fff" rx="18"/>
-<text x="28" y="40" font-size="24" font-weight="bold">Parse time per User-Agent</text>
-<text x="930" y="39" text-anchor="end" font-size="16">µs · logarithmic scale · lower is faster</text>
-<g transform="translate(34 76)"><circle r="6" fill="#006b68"/><text x="14" y="5" font-size="17">extead</text></g>
-<g transform="translate(204 76)"><circle r="6" fill="#bd4800"/><text x="14" y="5" font-size="17">donatj</text></g>
-<g transform="translate(374 76)"><circle r="6" fill="#3359c6"/><text x="14" y="5" font-size="17">uap-php</text></g>
-<g transform="translate(544 76)"><circle r="6" fill="#883fa3"/><text x="14" y="5" font-size="17">Matomo</text></g>
-<text x="28" y="130" font-size="19" font-weight="bold">Browser and major version</text>
-<g transform="translate(160 130)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">0.1</text></g>
-<g transform="translate(309.6 130)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">1</text></g>
-<g transform="translate(459.2 130)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">10</text></g>
-<g transform="translate(608.8 130)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">100</text></g>
-<g transform="translate(758.4 130)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">1000</text></g>
-<g transform="translate(908 130)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">10000</text></g>
-<g transform="translate(0 190)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Desktop</text>
-<circle cx="265.9" cy="-12" r="5.5" fill="#006b68"><title>extead · 0.510 µs</title></circle>
-<circle cx="402.31" cy="-4" r="5.5" fill="#bd4800"><title>donatj · 4.166 µs</title></circle>
-<circle cx="531.32" cy="4" r="5.5" fill="#3359c6"><title>uap-php · 30.346 µs</title></circle>
-<circle cx="662.9" cy="12" r="5.5" fill="#883fa3"><title>Matomo · 229.953 µs</title></circle>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1120" font-family="Arial, sans-serif" fill="#142a41">
+  <title>ua-parser-php leads in 12 of 12 comparisons</title>
+  <desc>Microseconds per User-Agent on a shared logarithmic scale. Lower is faster. The multiplier compares first and second place.</desc>
+  <rect width="1080" height="1120" fill="#fff"/>
+  <rect width="1080" height="111" fill="#10283e"/>
+  <text x="30" y="49" fill="#fff" font-size="33" font-weight="bold">ua-parser-php leads in 12 of 12 comparisons</text>
+  <text x="30" y="84" fill="#d6e5f1" font-size="19">µs per User-Agent · Log scale · Faster to the left · Multipliers compare first and second place</text>
+  <path d="M540 137V1090" stroke="#d4dfe7"/>
+  <g transform="translate(30 155)">
+  <text font-size="23" font-weight="bold">Browser + major version</text>
+  <text y="27" font-size="16" fill="#52657a">µs / UA</text>
+<text x="141" y="27" font-size="15" fill="#52657a" text-anchor="middle">0.1</text>
+<text x="187.4" y="27" font-size="15" fill="#52657a" text-anchor="middle">1</text>
+<text x="233.8" y="27" font-size="15" fill="#52657a" text-anchor="middle">10</text>
+<text x="280.2" y="27" font-size="15" fill="#52657a" text-anchor="middle">100</text>
+<text x="326.6" y="27" font-size="15" fill="#52657a" text-anchor="middle">1000</text>
+<text x="373" y="27" font-size="15" fill="#52657a" text-anchor="middle">10000</text>
+  <g transform="translate(0 48)">
+    <path d="M0 0H490" stroke="#d4dfe7"/>
+    <text y="27" font-size="19" font-weight="bold">Desktop</text>
+    <text x="490" y="27" text-anchor="end" font-size="17" font-weight="bold" fill="#006c57">8.16× vs #2</text>
+<path d="M141 37V129" stroke="#d6dfe8"/>
+<path d="M187.4 37V129" stroke="#d6dfe8"/>
+<path d="M233.8 37V129" stroke="#d6dfe8"/>
+<path d="M280.2 37V129" stroke="#d6dfe8"/>
+<path d="M326.6 37V129" stroke="#d6dfe8"/>
+<path d="M373 37V129" stroke="#d6dfe8"/>
+    <g transform="translate(0 53)" font-size="17" fill="#006c57" font-weight="bold">
+      <text>ua-parser-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="173.846" cy="-6" r="6.5" fill="#008469"/>
+      <text x="490" text-anchor="end">0.510</text>
+    </g>
+    <g transform="translate(0 77)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>donatj</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="216.155" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">4.166</text>
+    </g>
+    <g transform="translate(0 101)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>uap-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="256.169" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">30.346</text>
+    </g>
+    <g transform="translate(0 125)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>Matomo</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="296.98" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">229.953</text>
+    </g>
+  </g>
+  <g transform="translate(0 198)">
+    <path d="M0 0H490" stroke="#d4dfe7"/>
+    <text y="27" font-size="19" font-weight="bold">Mobile</text>
+    <text x="490" y="27" text-anchor="end" font-size="17" font-weight="bold" fill="#006c57">8.24× vs #2</text>
+<path d="M141 37V129" stroke="#d6dfe8"/>
+<path d="M187.4 37V129" stroke="#d6dfe8"/>
+<path d="M233.8 37V129" stroke="#d6dfe8"/>
+<path d="M280.2 37V129" stroke="#d6dfe8"/>
+<path d="M326.6 37V129" stroke="#d6dfe8"/>
+<path d="M373 37V129" stroke="#d6dfe8"/>
+    <g transform="translate(0 53)" font-size="17" fill="#006c57" font-weight="bold">
+      <text>ua-parser-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="177.357" cy="-6" r="6.5" fill="#008469"/>
+      <text x="490" text-anchor="end">0.608</text>
+    </g>
+    <g transform="translate(0 77)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>donatj</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="219.855" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">5.006</text>
+    </g>
+    <g transform="translate(0 101)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>uap-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="257.754" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">32.829</text>
+    </g>
+    <g transform="translate(0 125)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>Matomo</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="304.296" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">330.607</text>
+    </g>
+  </g>
+  <g transform="translate(0 348)">
+    <path d="M0 0H490" stroke="#d4dfe7"/>
+    <text y="27" font-size="19" font-weight="bold">Tablet</text>
+    <text x="490" y="27" text-anchor="end" font-size="17" font-weight="bold" fill="#006c57">8.43× vs #2</text>
+<path d="M141 37V129" stroke="#d6dfe8"/>
+<path d="M187.4 37V129" stroke="#d6dfe8"/>
+<path d="M233.8 37V129" stroke="#d6dfe8"/>
+<path d="M280.2 37V129" stroke="#d6dfe8"/>
+<path d="M326.6 37V129" stroke="#d6dfe8"/>
+<path d="M373 37V129" stroke="#d6dfe8"/>
+    <g transform="translate(0 53)" font-size="17" fill="#006c57" font-weight="bold">
+      <text>ua-parser-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="175.152" cy="-6" r="6.5" fill="#008469"/>
+      <text x="490" text-anchor="end">0.545</text>
+    </g>
+    <g transform="translate(0 77)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>donatj</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="218.117" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">4.592</text>
+    </g>
+    <g transform="translate(0 101)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>uap-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="256.276" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">30.507</text>
+    </g>
+    <g transform="translate(0 125)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>Matomo</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="301.527" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">288.162</text>
+    </g>
+  </g>
+  <g transform="translate(0 498)">
+    <path d="M0 0H490" stroke="#d4dfe7"/>
+    <text y="27" font-size="19" font-weight="bold">Bot</text>
+    <text x="490" y="27" text-anchor="end" font-size="17" font-weight="bold" fill="#006c57">1.37× vs #2</text>
+<path d="M141 37V129" stroke="#d6dfe8"/>
+<path d="M187.4 37V129" stroke="#d6dfe8"/>
+<path d="M233.8 37V129" stroke="#d6dfe8"/>
+<path d="M280.2 37V129" stroke="#d6dfe8"/>
+<path d="M326.6 37V129" stroke="#d6dfe8"/>
+<path d="M373 37V129" stroke="#d6dfe8"/>
+    <g transform="translate(0 53)" font-size="17" fill="#006c57" font-weight="bold">
+      <text>ua-parser-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="188.005" cy="-6" r="6.5" fill="#008469"/>
+      <text x="490" text-anchor="end">1.030</text>
+    </g>
+    <g transform="translate(0 77)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>donatj</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="194.4" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">1.415</text>
+    </g>
+    <g transform="translate(0 101)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>uap-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="253.074" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">26.025</text>
+    </g>
+    <g transform="translate(0 125)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>Matomo</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="286.755" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">138.445</text>
+    </g>
+  </g>
+  <g transform="translate(0 648)">
+    <path d="M0 0H490" stroke="#d4dfe7"/>
+    <text y="27" font-size="19" font-weight="bold">Latest</text>
+    <text x="490" y="27" text-anchor="end" font-size="17" font-weight="bold" fill="#006c57">4.90× vs #2</text>
+<path d="M141 37V129" stroke="#d6dfe8"/>
+<path d="M187.4 37V129" stroke="#d6dfe8"/>
+<path d="M233.8 37V129" stroke="#d6dfe8"/>
+<path d="M280.2 37V129" stroke="#d6dfe8"/>
+<path d="M326.6 37V129" stroke="#d6dfe8"/>
+<path d="M373 37V129" stroke="#d6dfe8"/>
+    <g transform="translate(0 53)" font-size="17" fill="#006c57" font-weight="bold">
+      <text>ua-parser-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="185.401" cy="-6" r="6.5" fill="#008469"/>
+      <text x="490" text-anchor="end">0.906</text>
+    </g>
+    <g transform="translate(0 77)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>donatj</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="217.436" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">4.439</text>
+    </g>
+    <g transform="translate(0 101)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>uap-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="256.043" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">30.156</text>
+    </g>
+    <g transform="translate(0 125)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>Matomo</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="301.601" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">289.219</text>
+    </g>
+  </g>
+  <g transform="translate(0 798)">
+    <path d="M0 0H490" stroke="#d4dfe7"/>
+    <text y="27" font-size="19" font-weight="bold">Mixed</text>
+    <text x="490" y="27" text-anchor="end" font-size="17" font-weight="bold" fill="#006c57">2.54× vs #2</text>
+<path d="M141 37V129" stroke="#d6dfe8"/>
+<path d="M187.4 37V129" stroke="#d6dfe8"/>
+<path d="M233.8 37V129" stroke="#d6dfe8"/>
+<path d="M280.2 37V129" stroke="#d6dfe8"/>
+<path d="M326.6 37V129" stroke="#d6dfe8"/>
+<path d="M373 37V129" stroke="#d6dfe8"/>
+    <g transform="translate(0 53)" font-size="17" fill="#006c57" font-weight="bold">
+      <text>ua-parser-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="201.632" cy="-6" r="6.5" fill="#008469"/>
+      <text x="490" text-anchor="end">2.026</text>
+    </g>
+    <g transform="translate(0 77)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>donatj</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="220.385" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">5.139</text>
+    </g>
+    <g transform="translate(0 101)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>uap-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="256.272" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">30.500</text>
+    </g>
+    <g transform="translate(0 125)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>Matomo</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="303.511" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">317.970</text>
+    </g>
+  </g>
 </g>
-<g transform="translate(0 234)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Mobile</text>
-<circle cx="277.22" cy="-12" r="5.5" fill="#006b68"><title>extead · 0.608 µs</title></circle>
-<circle cx="414.24" cy="-4" r="5.5" fill="#bd4800"><title>donatj · 5.006 µs</title></circle>
-<circle cx="536.43" cy="4" r="5.5" fill="#3359c6"><title>uap-php · 32.829 µs</title></circle>
-<circle cx="686.49" cy="12" r="5.5" fill="#883fa3"><title>Matomo · 330.607 µs</title></circle>
+<g transform="translate(560 155)">
+  <text font-size="23" font-weight="bold">Full parse</text>
+  <text y="27" font-size="16" fill="#52657a">µs / UA</text>
+<text x="141" y="27" font-size="15" fill="#52657a" text-anchor="middle">0.1</text>
+<text x="187.4" y="27" font-size="15" fill="#52657a" text-anchor="middle">1</text>
+<text x="233.8" y="27" font-size="15" fill="#52657a" text-anchor="middle">10</text>
+<text x="280.2" y="27" font-size="15" fill="#52657a" text-anchor="middle">100</text>
+<text x="326.6" y="27" font-size="15" fill="#52657a" text-anchor="middle">1000</text>
+<text x="373" y="27" font-size="15" fill="#52657a" text-anchor="middle">10000</text>
+  <g transform="translate(0 48)">
+    <path d="M0 0H490" stroke="#d4dfe7"/>
+    <text y="27" font-size="19" font-weight="bold">Desktop</text>
+    <text x="490" y="27" text-anchor="end" font-size="17" font-weight="bold" fill="#006c57">34.07× vs #2</text>
+<path d="M141 37V105" stroke="#d6dfe8"/>
+<path d="M187.4 37V105" stroke="#d6dfe8"/>
+<path d="M233.8 37V105" stroke="#d6dfe8"/>
+<path d="M280.2 37V105" stroke="#d6dfe8"/>
+<path d="M326.6 37V105" stroke="#d6dfe8"/>
+<path d="M373 37V105" stroke="#d6dfe8"/>
+    <g transform="translate(0 53)" font-size="17" fill="#006c57" font-weight="bold">
+      <text>ua-parser-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="209.754" cy="-6" r="6.5" fill="#008469"/>
+      <text x="490" text-anchor="end">3.032</text>
+    </g>
+    <g transform="translate(0 77)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>uap-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="280.856" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">103.308</text>
+    </g>
+    <g transform="translate(0 101)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>Matomo</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="315.451" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">575.067</text>
+    </g>
+  </g>
+  <g transform="translate(0 198)">
+    <path d="M0 0H490" stroke="#d4dfe7"/>
+    <text y="27" font-size="19" font-weight="bold">Mobile</text>
+    <text x="490" y="27" text-anchor="end" font-size="17" font-weight="bold" fill="#006c57">28.03× vs #2</text>
+<path d="M141 37V105" stroke="#d6dfe8"/>
+<path d="M187.4 37V105" stroke="#d6dfe8"/>
+<path d="M233.8 37V105" stroke="#d6dfe8"/>
+<path d="M280.2 37V105" stroke="#d6dfe8"/>
+<path d="M326.6 37V105" stroke="#d6dfe8"/>
+<path d="M373 37V105" stroke="#d6dfe8"/>
+    <g transform="translate(0 53)" font-size="17" fill="#006c57" font-weight="bold">
+      <text>ua-parser-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="212.824" cy="-6" r="6.5" fill="#008469"/>
+      <text x="490" text-anchor="end">3.531</text>
+    </g>
+    <g transform="translate(0 77)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>uap-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="279.997" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">98.998</text>
+    </g>
+    <g transform="translate(0 101)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>Matomo</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="333.236" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">1389.975</text>
+    </g>
+  </g>
+  <g transform="translate(0 348)">
+    <path d="M0 0H490" stroke="#d4dfe7"/>
+    <text y="27" font-size="19" font-weight="bold">Tablet</text>
+    <text x="490" y="27" text-anchor="end" font-size="17" font-weight="bold" fill="#006c57">20.51× vs #2</text>
+<path d="M141 37V105" stroke="#d6dfe8"/>
+<path d="M187.4 37V105" stroke="#d6dfe8"/>
+<path d="M233.8 37V105" stroke="#d6dfe8"/>
+<path d="M280.2 37V105" stroke="#d6dfe8"/>
+<path d="M326.6 37V105" stroke="#d6dfe8"/>
+<path d="M373 37V105" stroke="#d6dfe8"/>
+    <g transform="translate(0 53)" font-size="17" fill="#006c57" font-weight="bold">
+      <text>ua-parser-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="218.645" cy="-6" r="6.5" fill="#008469"/>
+      <text x="490" text-anchor="end">4.714</text>
+    </g>
+    <g transform="translate(0 77)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>uap-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="279.519" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">96.676</text>
+    </g>
+    <g transform="translate(0 101)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>Matomo</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="322.556" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">818.174</text>
+    </g>
+  </g>
+  <g transform="translate(0 498)">
+    <path d="M0 0H490" stroke="#d4dfe7"/>
+    <text y="27" font-size="19" font-weight="bold">Bot</text>
+    <text x="490" y="27" text-anchor="end" font-size="17" font-weight="bold" fill="#006c57">22.93× vs #2</text>
+<path d="M141 37V105" stroke="#d6dfe8"/>
+<path d="M187.4 37V105" stroke="#d6dfe8"/>
+<path d="M233.8 37V105" stroke="#d6dfe8"/>
+<path d="M280.2 37V105" stroke="#d6dfe8"/>
+<path d="M326.6 37V105" stroke="#d6dfe8"/>
+<path d="M373 37V105" stroke="#d6dfe8"/>
+    <g transform="translate(0 53)" font-size="17" fill="#006c57" font-weight="bold">
+      <text>ua-parser-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="215.401" cy="-6" r="6.5" fill="#008469"/>
+      <text x="490" text-anchor="end">4.013</text>
+    </g>
+    <g transform="translate(0 77)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>uap-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="278.523" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">92.015</text>
+    </g>
+    <g transform="translate(0 101)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>Matomo</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="292.581" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">184.855</text>
+    </g>
+  </g>
+  <g transform="translate(0 648)">
+    <path d="M0 0H490" stroke="#d4dfe7"/>
+    <text y="27" font-size="19" font-weight="bold">Latest</text>
+    <text x="490" y="27" text-anchor="end" font-size="17" font-weight="bold" fill="#006c57">23.38× vs #2</text>
+<path d="M141 37V105" stroke="#d6dfe8"/>
+<path d="M187.4 37V105" stroke="#d6dfe8"/>
+<path d="M233.8 37V105" stroke="#d6dfe8"/>
+<path d="M280.2 37V105" stroke="#d6dfe8"/>
+<path d="M326.6 37V105" stroke="#d6dfe8"/>
+<path d="M373 37V105" stroke="#d6dfe8"/>
+    <g transform="translate(0 53)" font-size="17" fill="#006c57" font-weight="bold">
+      <text>ua-parser-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="217.016" cy="-6" r="6.5" fill="#008469"/>
+      <text x="490" text-anchor="end">4.348</text>
+    </g>
+    <g transform="translate(0 77)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>uap-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="280.534" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">101.671</text>
+    </g>
+    <g transform="translate(0 101)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>Matomo</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="341.763" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">2122.168</text>
+    </g>
+  </g>
+  <g transform="translate(0 798)">
+    <path d="M0 0H490" stroke="#d4dfe7"/>
+    <text y="27" font-size="19" font-weight="bold">Mixed</text>
+    <text x="490" y="27" text-anchor="end" font-size="17" font-weight="bold" fill="#006c57">11.79× vs #2</text>
+<path d="M141 37V105" stroke="#d6dfe8"/>
+<path d="M187.4 37V105" stroke="#d6dfe8"/>
+<path d="M233.8 37V105" stroke="#d6dfe8"/>
+<path d="M280.2 37V105" stroke="#d6dfe8"/>
+<path d="M326.6 37V105" stroke="#d6dfe8"/>
+<path d="M373 37V105" stroke="#d6dfe8"/>
+    <g transform="translate(0 53)" font-size="17" fill="#006c57" font-weight="bold">
+      <text>ua-parser-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="230.727" cy="-6" r="6.5" fill="#008469"/>
+      <text x="490" text-anchor="end">8.585</text>
+    </g>
+    <g transform="translate(0 77)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>uap-php</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="280.451" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">101.252</text>
+    </g>
+    <g transform="translate(0 101)" font-size="17" fill="#43556a" font-weight="normal">
+      <text>Matomo</text>
+      <path d="M141 -6H373" stroke="#d6dfe8" stroke-dasharray="2 3"/>
+      <circle cx="342.726" cy="-6" r="6.5" fill="#738ba6"/>
+      <text x="490" text-anchor="end">2226.087</text>
+    </g>
+  </g>
 </g>
-<g transform="translate(0 278)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Tablet</text>
-<circle cx="270.11" cy="-12" r="5.5" fill="#006b68"><title>extead · 0.545 µs</title></circle>
-<circle cx="408.64" cy="-4" r="5.5" fill="#bd4800"><title>donatj · 4.592 µs</title></circle>
-<circle cx="531.67" cy="4" r="5.5" fill="#3359c6"><title>uap-php · 30.507 µs</title></circle>
-<circle cx="677.56" cy="12" r="5.5" fill="#883fa3"><title>Matomo · 288.162 µs</title></circle>
-</g>
-<g transform="translate(0 322)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Bot</text>
-<circle cx="311.55" cy="-12" r="5.5" fill="#006b68"><title>extead · 1.030 µs</title></circle>
-<circle cx="332.17" cy="-4" r="5.5" fill="#bd4800"><title>donatj · 1.415 µs</title></circle>
-<circle cx="521.34" cy="4" r="5.5" fill="#3359c6"><title>uap-php · 26.025 µs</title></circle>
-<circle cx="629.94" cy="12" r="5.5" fill="#883fa3"><title>Matomo · 138.445 µs</title></circle>
-</g>
-<g transform="translate(0 366)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Latest</text>
-<circle cx="303.15" cy="-12" r="5.5" fill="#006b68"><title>extead · 0.906 µs</title></circle>
-<circle cx="406.44" cy="-4" r="5.5" fill="#bd4800"><title>donatj · 4.439 µs</title></circle>
-<circle cx="530.91" cy="4" r="5.5" fill="#3359c6"><title>uap-php · 30.156 µs</title></circle>
-<circle cx="677.8" cy="12" r="5.5" fill="#883fa3"><title>Matomo · 289.219 µs</title></circle>
-</g>
-<g transform="translate(0 410)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Mixed</text>
-<circle cx="355.49" cy="-12" r="5.5" fill="#006b68"><title>extead · 2.026 µs</title></circle>
-<circle cx="415.95" cy="-4" r="5.5" fill="#bd4800"><title>donatj · 5.139 µs</title></circle>
-<circle cx="531.65" cy="4" r="5.5" fill="#3359c6"><title>uap-php · 30.500 µs</title></circle>
-<circle cx="683.96" cy="12" r="5.5" fill="#883fa3"><title>Matomo · 317.970 µs</title></circle>
-</g>
-<text x="28" y="490" font-size="19" font-weight="bold">Browser, major version, OS and model</text>
-<g transform="translate(160 490)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">0.1</text></g>
-<g transform="translate(309.6 490)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">1</text></g>
-<g transform="translate(459.2 490)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">10</text></g>
-<g transform="translate(608.8 490)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">100</text></g>
-<g transform="translate(758.4 490)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">1000</text></g>
-<g transform="translate(908 490)"><path d="M0 38V302" stroke="#c8d2db"/><text y="29" text-anchor="middle" font-size="14">10000</text></g>
-<g transform="translate(0 550)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Desktop</text>
-<circle cx="381.67" cy="-8" r="5.5" fill="#006b68"><title>extead · 3.032 µs</title></circle>
-<circle cx="610.91" cy="0" r="5.5" fill="#3359c6"><title>uap-php · 103.308 µs</title></circle>
-<circle cx="722.45" cy="8" r="5.5" fill="#883fa3"><title>Matomo · 575.067 µs</title></circle>
-</g>
-<g transform="translate(0 594)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Mobile</text>
-<circle cx="391.57" cy="-8" r="5.5" fill="#006b68"><title>extead · 3.531 µs</title></circle>
-<circle cx="608.15" cy="0" r="5.5" fill="#3359c6"><title>uap-php · 98.998 µs</title></circle>
-<circle cx="779.79" cy="8" r="5.5" fill="#883fa3"><title>Matomo · 1389.975 µs</title></circle>
-</g>
-<g transform="translate(0 638)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Tablet</text>
-<circle cx="410.34" cy="-8" r="5.5" fill="#006b68"><title>extead · 4.714 µs</title></circle>
-<circle cx="606.6" cy="0" r="5.5" fill="#3359c6"><title>uap-php · 96.676 µs</title></circle>
-<circle cx="745.36" cy="8" r="5.5" fill="#883fa3"><title>Matomo · 818.174 µs</title></circle>
-</g>
-<g transform="translate(0 682)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Bot</text>
-<circle cx="399.88" cy="-8" r="5.5" fill="#006b68"><title>extead · 4.013 µs</title></circle>
-<circle cx="603.39" cy="0" r="5.5" fill="#3359c6"><title>uap-php · 92.015 µs</title></circle>
-<circle cx="648.72" cy="8" r="5.5" fill="#883fa3"><title>Matomo · 184.855 µs</title></circle>
-</g>
-<g transform="translate(0 726)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Latest</text>
-<circle cx="405.09" cy="-8" r="5.5" fill="#006b68"><title>extead · 4.348 µs</title></circle>
-<circle cx="609.88" cy="0" r="5.5" fill="#3359c6"><title>uap-php · 101.671 µs</title></circle>
-<circle cx="807.29" cy="8" r="5.5" fill="#883fa3"><title>Matomo · 2122.168 µs</title></circle>
-</g>
-<g transform="translate(0 770)"><path d="M160 0H908" stroke="#dde6ec"/><text x="28" y="5" font-size="16">Mixed</text>
-<circle cx="449.29" cy="-8" r="5.5" fill="#006b68"><title>extead · 8.585 µs</title></circle>
-<circle cx="609.61" cy="0" r="5.5" fill="#3359c6"><title>uap-php · 101.252 µs</title></circle>
-<circle cx="810.39" cy="8" r="5.5" fill="#883fa3"><title>Matomo · 2226.087 µs</title></circle>
-</g>
+
 </svg>

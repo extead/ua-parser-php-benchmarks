@@ -10,11 +10,11 @@ require __DIR__ . '/inputs.php';
 
 $parser = new UAParser('');
 $drivers = [
-    'extead reuse' => static fn ($ua) => $parser->setUA($ua)->getBrowser(),
-    'extead new' => static fn ($ua) => (new UAParser($ua))->getBrowser(),
+    'ua-parser-php reuse' => static fn ($ua) => $parser->setUA($ua)->getBrowser(),
+    'ua-parser-php new' => static fn ($ua) => (new UAParser($ua))->getBrowser(),
 ];
 if (is_callable([UAParser::class, 'parseBrowser'])) {
-    $drivers['extead static'] = UAParser::parseBrowser(...);
+    $drivers['ua-parser-php static'] = UAParser::parseBrowser(...);
 }
 if (in_array('--compare', $argv, true)) {
     $uap = UserAgentParser::create();
@@ -38,7 +38,7 @@ foreach ($sets as $label => $inputs) {
     foreach ($inputs as $ua) {
         $expected = $reference->setUA($ua)->getBrowser();
         foreach ($drivers as $name => $parse) {
-            if (str_starts_with($name, 'extead') && $parse($ua) !== $expected) {
+            if (str_starts_with($name, 'ua-parser-php') && $parse($ua) !== $expected) {
                 throw new RuntimeException("Unexpected detection by $name on $ua");
             }
         }
@@ -60,6 +60,6 @@ foreach ($sets as $label => $inputs) {
     foreach (array_keys($drivers) as $name) {
         sort($times[$name]);
         $median = $times[$name][3];
-        printf("%-16s %9.3f us/UA %10d UA/s\n", $name, $median / 1000, 1e9 / $median);
+        printf("%-21s %9.3f us/UA %10d UA/s\n", $name, $median / 1000, 1e9 / $median);
     }
 }

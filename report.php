@@ -37,7 +37,7 @@ $report = [
     'php' => PHP_VERSION, 'arch' => php_uname('m'),
     'pcre_jit' => ini_get('pcre.jit'), 'opcache_cli' => ini_get('opcache.enable_cli'),
     'versions' => [
-        'extead' => getenv('PARSER_REV'),
+        'ua-parser-php' => getenv('PARSER_REV'),
         'donatj' => InstalledVersions::getPrettyVersion('donatj/phpuseragentparser'),
         'uap-php' => InstalledVersions::getPrettyVersion('ua-parser/uap-php'),
         'Matomo' => InstalledVersions::getPrettyVersion('matomo/device-detector'),

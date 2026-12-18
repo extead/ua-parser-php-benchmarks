@@ -13,7 +13,7 @@ function driver(string $task, string $name): Closure
 {
     if ($task === 'browser') {
         switch ($name) {
-            case 'extead':
+            case 'ua-parser-php':
                 return static function ($ua) {
                     $b = Parser::parseBrowser($ua);
                     return [$b['name'], $b['major']];
@@ -39,7 +39,7 @@ function driver(string $task, string $name): Closure
         }
     } elseif ($task === 'full') {
         switch ($name) {
-            case 'extead':
+            case 'ua-parser-php':
                 $parser = new Parser('');
                 return static function ($ua) use ($parser) {
                     $r = $parser->setUA($ua)->getResult();
