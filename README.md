@@ -2,7 +2,7 @@
 
 <!-- results:start -->
 
-![1,534 distinct User-Agents · seconds per record · Lower is faster](comparison.svg)
+![1,534 distinct User-Agents · Time per record · Lower is faster](comparison.svg)
 
 <details>
 <summary>All six workloads, versions and label agreement</summary>

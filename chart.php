@@ -9,7 +9,7 @@ function latencyChart(array $median, int $count): array
     $low = (int) floor(log10(min($values)));
     $high = max($low + 1, (int) ceil(log10(max($values))));
     $step = 560 / ($high - $low);
-    $summary = number_format($count) . ' distinct User-Agents · seconds per record · Lower is faster';
+    $summary = number_format($count) . ' distinct User-Agents · Time per record · Lower is faster';
     $svg = <<<SVG
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 548" font-family="Arial,sans-serif" fill="#122942">
       <title>$summary</title>
@@ -35,7 +35,7 @@ function latencyChart(array $median, int $count): array
         for ($i = $low; $i <= $high; ++$i) {
             $x = 210 + ($i - $low) * $step;
             $tick = number_format(10 ** $i, max(0, -$i), '.', '');
-            $svg .= "<path d=\"M$x 43V$end\" stroke=\"#dce5ed\"/><text x=\"$x\" y=\"33\" text-anchor=\"middle\" fill=\"#60728a\" font-size=\"16\">$tick</text>\n";
+            $svg .= "<path d=\"M$x 43V$end\" stroke=\"#dce5ed\"/><text x=\"$x\" y=\"33\" text-anchor=\"middle\" fill=\"#60728a\" font-size=\"16\">{$tick} s</text>\n";
         }
         $y = 64;
         foreach ($times as $name => $seconds) {
