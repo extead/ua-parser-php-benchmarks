@@ -6,8 +6,6 @@ use DeviceDetector\Parser\Client\Browser;
 use Extead\UAParser\UAParser;
 use UAParser\UserAgentParser;
 
-require __DIR__ . '/../vendor/autoload.php';
-
 require __DIR__ . '/inputs.php';
 
 $parser = new UAParser('');
@@ -19,7 +17,6 @@ if (is_callable([UAParser::class, 'parseBrowser'])) {
     $drivers['extead static'] = UAParser::parseBrowser(...);
 }
 if (in_array('--compare', $argv, true)) {
-    require __DIR__ . '/vendor/autoload.php';
     $uap = UserAgentParser::create();
     $matomo = new Browser();
     Browser::setVersionTruncation(Browser::VERSION_TRUNCATION_NONE);
@@ -32,10 +29,9 @@ if (in_array('--compare', $argv, true)) {
 }
 printf("PHP %s %s, PCRE JIT %s, CLI OPcache %s\n", PHP_VERSION, php_uname('m'), ini_get('pcre.jit'), ini_get('opcache.enable_cli'));
 if (in_array('--weekly', $argv, true)) {
-    require __DIR__ . '/weekly.php';
     $sets = Extead\UAParser\Benchmarks\weeklyWorkloads(__DIR__ . '/useragents.json');
 } else {
-    $sets = Extead\UAParser\Benchmarks\workloads();
+    $sets = Extead\UAParser\Tests\workloads();
 }
 foreach ($sets as $label => $inputs) {
     $reference = new UAParser('', ['browser' => []]);

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use Extead\UAParser\UAParser;
 
-require __DIR__ . '/../vendor/autoload.php';
 require __DIR__ . '/inputs.php';
 
 $parser = new UAParser('');
@@ -14,7 +13,6 @@ foreach ($methods as $method) {
     $drivers[$method] = static fn ($ua) => $parser->setUA($ua)->$method();
 }
 if (in_array('--compare', $argv, true)) {
-    require __DIR__ . '/vendor/autoload.php';
     $uap = \UAParser\Parser::create();
     $matomo = new DeviceDetector\DeviceDetector();
     $drivers['uap-php'] = $uap->parse(...);
@@ -26,11 +24,10 @@ if (in_array('--compare', $argv, true)) {
     };
 }
 if (in_array('--weekly', $argv, true)) {
-    require __DIR__ . '/weekly.php';
     $sets = Extead\UAParser\Benchmarks\weeklyWorkloads(__DIR__ . '/useragents.json');
 } else {
-    $sets = Extead\UAParser\Benchmarks\workloads();
-    $extensions = json_decode(file_get_contents(__DIR__ . '/../tests/data/extension-test.json'), true, flags: JSON_THROW_ON_ERROR);
+    $sets = Extead\UAParser\Tests\workloads();
+    $extensions = json_decode(file_get_contents(__DIR__ . '/../ua-parser-php/tests/data/extension-test.json'), true, flags: JSON_THROW_ON_ERROR);
     $sets['extensions'] = array_column($extensions, 'ua');
 }
 $ordered = new UAParser('', array_fill_keys(array_keys(Extead\UAParser\Rules::DEFAULTS), []));

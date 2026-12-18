@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if [ ! -f ../ua-parser-php/src/UAParser.php ]; then
+    echo "Expected ua-parser-php 2.x in ../ua-parser-php" >&2
+    exit 1
+fi
+case "${1:-}" in
+    install) set -- install --no-plugins --no-scripts ;;
+    browser|full)
+        script="$1.php"
+        shift
+        set -- php -d opcache.enable_cli=1 "$script" "$@"
+        ;;
+    *) echo "Usage: ./bench install | ./bench {browser|full} [--weekly] [--compare]" >&2; exit 1 ;;
+esac
+exec docker run --rm -v "$PWD:/app" -v "$PWD/../ua-parser-php:/ua-parser-php:ro" -w /app composer:2 "$@"

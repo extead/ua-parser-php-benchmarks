@@ -1,6 +1,6 @@
 {
     "name": "extead/ua-parser-benchmarks",
-    "description": "Isolated dependencies for local browser comparisons",
+    "description": "Browser and full User-Agent parser benchmarks",
     "license": "AGPL-3.0-or-later",
     "require": {
         "donatj/phpuseragentparser": "^1.0",
